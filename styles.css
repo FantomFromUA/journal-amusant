@@ -7,23 +7,25 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #2c2416;
+  background: #1a0533;
   background-image:
-    radial-gradient(ellipse at 30% 60%, #3d2e1222 0%, transparent 55%),
-    radial-gradient(ellipse at 75% 25%, #1c1c1c33 0%, transparent 50%);
-  font-family: Georgia, 'Times New Roman', Times, serif;
+    radial-gradient(ellipse at 20% 50%, #e8357a55 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 20%, #f5a62344 0%, transparent 45%),
+    radial-gradient(ellipse at 60% 80%, #2eaed355 0%, transparent 45%),
+    radial-gradient(ellipse at 10% 10%, #7c3aed44 0%, transparent 40%);
+  font-family: 'Bruno Ace', sans-serif;
 }
 
 /* ── Scene ────────────────────────────────────────────────── */
 .scene {
-  perspective: 2200px;
+  perspective: 2400px;
 }
 
 /* ── Book (stacking container) ────────────────────────────── */
 .book {
   position: relative;
-  width: 580px;
-  height: 790px;
+  width: 800px;
+  height: 1200px;
 }
 
 /* ── Each newspaper page ──────────────────────────────────── */
@@ -50,13 +52,13 @@ body {
 .page-inner {
   position: absolute;
   inset: 0;
-  background: #f8f4ec;
+  background: #fffdf7;
   backface-visibility: hidden;
   border-radius: 1px 3px 3px 1px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 28px 32px 16px;
+  padding: 36px 42px 20px;
   gap: 0;
 }
 
@@ -76,7 +78,7 @@ body {
   position: absolute;
   left: 0; top: 0; bottom: 0;
   width: 8px;
-  background: linear-gradient(to right, #1a1208, #3d2e12);
+  background: linear-gradient(to right, #7c3aed, #a855f7);
   z-index: 20;
   border-radius: 2px 0 0 2px;
 }
@@ -85,12 +87,12 @@ body {
 .rule {
   width: 100%;
   border: none;
-  border-top: 1.5px solid #111;
+  border-top: 1.5px solid #e8357a;
   margin: 8px 0;
   flex-shrink: 0;
 }
 .rule.thick { border-top-width: 3px; }
-.rule.thin  { border-top-width: 0.5px; border-color: #555; }
+.rule.thin  { border-top-width: 0.5px; border-color: #f5a623; }
 
 /* ── Masthead ─────────────────────────────────────────────── */
 .masthead { flex-shrink: 0; }
@@ -104,34 +106,47 @@ body {
 }
 
 .masthead-title {
-  font-size: 2.35rem;
+  font-size: 3.5rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-align: center;
   flex: 1;
-  color: #0a0a0a;
+  font-family: 'UnifrakturMaguntia', cursive;
+  background: linear-gradient(135deg, #e8357a 0%, #f5a623 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   line-height: 1;
   white-space: nowrap;
 }
 
 .masthead-meta {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: #444;
   white-space: nowrap;
   font-style: italic;
 }
 
-.masthead-rule.thick { border-top: 3px double #111; margin: 4px 0; }
-.masthead-rule.thin  { border-top: 0.5px solid #555; margin: 2px 0 6px; }
+.masthead-rule.thick { border-top: 3px double #e8357a; margin: 4px 0; }
+.masthead-rule.thin  { border-top: 0.5px solid #f5a623; margin: 2px 0 6px; }
 
 .masthead-tagline {
   text-align: center;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: #555;
+  color: #7c3aed;
   padding: 2px 0;
+}
+
+.masthead-slogan {
+  text-align: center;
+  font-size: 0.68rem;
+  font-style: italic;
+  color: #e8357a;
+  letter-spacing: 0.08em;
+  padding-bottom: 3px;
 }
 
 /* ── Inner page header ────────────────────────────────────── */
@@ -140,22 +155,22 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 0.6rem;
-  color: #555;
+  color: #7c3aed;
   letter-spacing: 0.08em;
   padding-bottom: 5px;
   flex-shrink: 0;
 }
-.ih-center { font-style: italic; }
+.ih-center { font-style: italic; color: #e8357a; }
 
 /* ── Headlines ────────────────────────────────────────────── */
-.headline { color: #0a0a0a; line-height: 1.2; margin-bottom: 4px; }
-.headline.xl  { font-size: 1.55rem; }
-.headline.lg  { font-size: 1.2rem; }
-.headline.md  { font-size: 0.95rem; }
+.headline { color: #1a0533; line-height: 1.2; margin-bottom: 5px; }
+.headline.xl  { font-size: 2rem; color: #c2185b; }
+.headline.lg  { font-size: 1.55rem; color: #1565c0; }
+.headline.md  { font-size: 1.15rem; color: #2e7d32; }
 
 /* ── Byline ───────────────────────────────────────────────── */
 .byline {
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #666;
@@ -164,7 +179,7 @@ body {
 
 /* ── Body text ────────────────────────────────────────────── */
 .body {
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   line-height: 1.65;
   color: #1a1a1a;
   text-align: justify;
@@ -180,14 +195,14 @@ body {
   padding-right: 5px;
   padding-top: 4px;
   font-weight: 700;
-  color: #0a0a0a;
+  color: #e8357a;
 }
 
 /* ── Two-column layout ────────────────────────────────────── */
 .col-2 {
   columns: 2;
   column-gap: 18px;
-  column-rule: 0.5px solid #bbb;
+  column-rule: 1px solid #f5a62366;
 }
 
 /* ── Articles ─────────────────────────────────────────────── */
@@ -195,23 +210,29 @@ body {
 
 /* ── Article image ────────────────────────────────────────── */
 .article-img {
-  width: 100%;
-  max-height: 110px;
-  object-fit: cover;
+  max-height: 200px;
   display: block;
-  margin: 5px 0 7px;
+  margin: 0 auto;
+  border: 0.5px solid #ccc;
+}
+
+.article-img-interview {
+  max-height: 280px;
+  display: block;
+  margin: 0 auto;
   border: 0.5px solid #ccc;
 }
 
 /* ── Pull quote ───────────────────────────────────────────── */
 .pull-quote {
-  border-top: 1.5px solid #111;
-  border-bottom: 1.5px solid #111;
-  padding: 6px 12px;
+  border-top: 2px solid #f5a623;
+  border-bottom: 2px solid #f5a623;
+  background: linear-gradient(135deg, #fff8f0, #fff0f5);
+  padding: 8px 12px;
   margin: 8px 0 4px;
   font-size: 0.82rem;
   font-style: italic;
-  color: #111;
+  color: #7c3aed;
   text-align: center;
   line-height: 1.5;
 }
@@ -223,6 +244,13 @@ body {
   color: #444;
   margin: 5px 0 8px;
   line-height: 1.55;
+  font-family: 'Michroma', sans-serif;
+}
+
+.micro {
+
+  font-family: 'Michroma', sans-serif;
+
 }
 
 .qa { margin: 7px 0; }
@@ -230,10 +258,13 @@ body {
 .q {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #0a0a0a;
+  color: #e8357a;
   margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: 'Michroma', sans-serif;
 }
-.q::before { content: 'Q. '; }
+.q::before { content: ''; }
 
 .a {
   font-size: 0.7rem;
@@ -241,21 +272,22 @@ body {
   line-height: 1.6;
   text-align: justify;
   padding-left: 16px;
+  border-left: 2px solid #f5a62366;
+  font-family: 'Michroma', sans-serif;
 }
-.a::before { content: 'A. '; font-weight: 700; }
+.a::before { content: ''; }
 
 /* ── Page 4: last page layout ─────────────────────────────── */
 .last-page-layout {
   display: flex;
   gap: 0;
-  flex: 1;
   overflow: hidden;
   min-height: 0;
 }
 
 .col-divider {
   width: 1px;
-  background: #bbb;
+  background: linear-gradient(to bottom, #e8357a, #f5a623, #7c3aed);
   flex-shrink: 0;
   margin: 0 14px;
 }
@@ -276,9 +308,13 @@ body {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #0a0a0a;
+  color: #e8357a;
   margin-bottom: 2px;
 }
+
+.horoscope-section .section-label { color: #7c3aed; }
+.rubrique-section .section-label  { color: #e8357a; }
+.faits-divers-section .section-label { color: #1565c0; }
 
 .section-sub {
   font-size: 0.58rem;
@@ -291,20 +327,38 @@ body {
 .horoscope-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5px 10px;
+  gap: 6px 10px;
   overflow: hidden;
 }
 
 .sign {
-  font-size: 0.6rem;
-  line-height: 1.4;
+  font-size: 0.67rem;
+  line-height: 1.45;
   color: #222;
+  background: linear-gradient(135deg, #f5f0ff, #fff5fb);
+  border-left: 2px solid #7c3aed88;
+  border-radius: 0 3px 3px 0;
+  padding: 4px 6px;
 }
+
+.sign-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+
+.sign-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .sign b {
-  display: block;
-  color: #0a0a0a;
-  font-size: 0.62rem;
-  margin-bottom: 1px;
+  color: #7c3aed;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
 }
 
 /* ── Faits divers ─────────────────────────────────────────── */
@@ -324,7 +378,7 @@ body {
 .fd-title {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #0a0a0a;
+  color: #c2185b;
   line-height: 1.3;
   margin-bottom: 2px;
 }
@@ -344,7 +398,7 @@ body {
   align-items: center;
   margin-top: auto;
   padding-top: 8px;
-  border-top: 0.5px solid #999;
+  border-top: 1.5px solid #e8357a44;
   flex-shrink: 0;
 }
 
@@ -364,20 +418,21 @@ body {
 
 /* ── Buttons ──────────────────────────────────────────────── */
 .btn-turn {
-  background: #0a0a0a;
-  color: #f8f4ec;
+  background: linear-gradient(135deg, #e8357a, #f5a623);
+  color: #fff;
   border: none;
   padding: 6px 16px;
-  font-family: Georgia, serif;
+  font-family: 'Bruno Ace', sans-serif;
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   cursor: pointer;
-  border-radius: 1px;
-  transition: background 0.2s;
+  border-radius: 3px;
+  transition: opacity 0.2s, transform 0.1s;
+  font-weight: 700;
 }
-.btn-turn:hover { background: #333; }
-.btn-turn.btn-prev { background: transparent; color: #333; border: 0.5px solid #999; }
-.btn-turn.btn-prev:hover { background: #eee; }
+.btn-turn:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-turn.btn-prev { background: linear-gradient(135deg, #7c3aed, #2eaed3); }
+.btn-turn.btn-prev:hover { opacity: 0.85; }
 
 /* ── Page-flip animation: shadow sweep ───────────────────────*/
 @keyframes shadowSweep {
@@ -396,6 +451,64 @@ body {
   z-index: 10;
 }
 
+/* ── Critique jeu ─────────────────────────────────────────── */
+.critique-section {
+  border-top: 1.5px double #7c3aed;
+  padding: 5px 0 2px;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.critique-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c3aed;
+  margin-bottom: 3px;
+}
+
+.critique-body {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.critique-game {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a0533;
+}
+
+.critique-stars {
+  font-size: 1rem;
+  color: #f5a623;
+  letter-spacing: 0.05em;
+}
+
+.critique-text {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #333;
+  text-align: justify;
+  hyphens: auto;
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* ── Page 1 & 2 overrides ─────────────────────────────────── */
+#page1 .headline.xl,
+#page2 .headline.xl  { font-size: 1.6rem; }
+#page1 .headline.lg,
+#page2 .headline.lg  { font-size: 1.25rem; }
+#page1 .headline.md,
+#page2 .headline.md  { font-size: 0.95rem; }
+#page1 .body,
+#page2 .body         { font-size: 0.75rem; line-height: 1.55; }
+#page1 .byline,
+#page2 .byline       { font-size: 0.62rem; }
+
 /* ── Entry appear animation ───────────────────────────────── */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
@@ -409,4 +522,67 @@ body {
 
 .np-page:not(.flipped) .page-inner {
   animation: fadeIn 0.45s 0.55s ease both;
+}
+
+/* ── Print / PDF export ───────────────────────────────────── */
+@media print {
+  @page {
+    size: 800px 1200px;
+    margin: 0;
+  }
+
+  body {
+    background: white;
+    min-height: unset;
+    display: block;
+  }
+
+  .scene {
+    display: block;
+    perspective: none;
+    width: auto;
+    height: auto;
+  }
+
+  .book {
+    position: static;
+    width: 800px;
+    height: auto;
+  }
+
+  .np-page {
+    position: static;
+    transform: none !important;
+    transform-style: flat;
+    display: block;
+    width: 800px;
+    height: 1200px;
+    page-break-after: always;
+    break-after: page;
+    box-shadow: none;
+  }
+
+  .page-inner {
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+  }
+
+  .np-page.flipped .page-inner {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .btn-turn,
+  .page-footer {
+    display: none !important;
+  }
+
+  .last-page-layout,
+  .horoscope-section,
+  .rubrique-section {
+    overflow: visible !important;
+  }
 }
